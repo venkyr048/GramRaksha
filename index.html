@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width,initial-scale=1.0">
+
+<title>GramRaksha Cyber Safety</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#f4f7fb;
+color:#172033;
+}
+
+header{
+background:#0b1f3a;
+color:white;
+padding:16px 5%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:sticky;
+top:0;
+z-index:10;
+}
+
+.logo{
+font-size:24px;
+font-weight:bold;
+}
+
+nav{
+display:flex;
+gap:12px;
+align-items:center;
+flex-wrap:wrap;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-weight:bold;
+}
+
+.navbtn{
+width:auto;
+margin:0;
+padding:8px 14px;
+background:white;
+color:#0b1f3a;
+}
+
+.hero{
+text-align:center;
+padding:40px 20px;
+}
+
+.shield{
+font-size:60px;
+}
+
+.hero h1{
+font-size:38px;
+margin-bottom:10px;
+}
+
+.hero p{
+color:#596579;
+font-size:18px;
+}
+
+.container{
+max-width:1100px;
+margin:auto;
+padding:20px;
+}
+
+.dashboard{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:15px;
+}
+
+.stat,
+.card,
+.sectionbox{
+background:white;
+padding:22px;
+border-radius:16px;
+box-shadow:0 4px 18px #ddd;
+}
+
+.stat{
+text-align:center;
+}
+
+.stat h2{
+font-size:30px;
+margin:5px;
+}
+
+.risks{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+margin-top:20px;
+}
+
+.risk{
+padding:20px;
+border-radius:14px;
+text-align:center;
+}
+
+.high{
+background:#ffe2e2;
+border:2px solid #d00000;
+color:#a00000;
+}
+
+.suspicious{
+background:#fff0d5;
+border:2px solid #ff9800;
+color:#a85d00;
+}
+
+.low{
+background:#e5f8eb;
+border:2px solid #16883c;
+color:#126b30;
+}
+
+.scanners{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+}
+
+input,
+textarea,
+select{
+width:100%;
+padding:13px;
+margin-top:10px;
+border:1px solid #ccd3df;
+border-radius:9px;
+font-size:16px;
+}
+
+textarea{
+height:120px;
+}
+
+button{
+width:100%;
+padding:13px;
+margin-top:12px;
+border:0;
+border-radius:9px;
+background:#0b1f3a;
+color:white;
+font-weight:bold;
+font-size:15px;
+cursor:pointer;
+}
+
+.result{
+display:none;
+margin-top:15px;
+padding:18px;
+border-radius:12px;
+}
+
+.result.HIGH{
+background:#ffe2e2;
+border:3px solid #d00000;
+color:#a00000;
+}
+
+.result.SUSPICIOUS{
+background:#fff0d5;
+border:3px solid #ff9800;
+color:#a85d00;
+}
+
+.result.LOW{
+background:#e5f8eb;
+border:3px solid #16883c;
+color:#126b30;
+}
+
+.filters{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:8px;
+}
+
+.history-item{
+padding:15px 5px;
+border-bottom:1px solid #ddd;
+word-break:break-word;
+}
+
+.status{
+display:none;
+margin-top:12px;
+padding:13px;
+border-radius:10px;
+background:#e5f8eb;
+border:2px solid #16883c;
+color:#126b30;
+font-weight:bold;
+text-align:center;
+}
+
+.report-success{
+display:none;
+padding:15px;
+margin-top:15px;
+background:#e5f8eb;
+border:2px solid #16883c;
+border-radius:10px;
+}
+
+footer{
+background:#0b1f3a;
+color:white;
+text-align:center;
+padding:25px;
+margin-top:40px;
+}
+
+@media(max-width:800px){
+
+header{
+flex-direction:column;
+gap:15px;
+}
+
+.dashboard{
+grid-template-columns:1fr 1fr;
+}
+
+.scanners{
+grid-template-columns:1fr;
+}
+
+.risks{
+grid-template-columns:1fr;
+}
+
+}
+
+@media(max-width:500px){
+
+.dashboard{
+grid-template-columns:1fr;
+}
+
+.filters{
+grid-template-columns:1fr 1fr;
+}
+
+.hero h1{
+font-size:30px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<header>
+
+<div class="logo">
+🛡️ GramRaksha
+</div>
+
+<nav>
+
+<a href="#home">Home</a>
+<a href="#scan">Scan</a>
+<a href="#history">History</a>
+<a href="#safety">Safety</a>
+<a href="#report">Report</a>
+
+<button
+class="navbtn"
+id="langBtn"
+onclick="toggleLanguage()">
+
+ಕನ್ನಡ
+
+</button>
+
+</nav>
+
+</header>
+
+
+<section class="hero" id="home">
+
+<div class="shield">
+🛡️
+</div>
+
+<h1 id="title">
+GramRaksha Cyber Safety
+</h1>
+
+<p id="subtitle">
+Protect yourself from suspicious messages, links and phone numbers.
+</p>
+
+</section>
+
+
+<div class="container">
+
+<div class="dashboard">
+
+<div class="stat">
+
+<h2 id="total">
+0
+</h2>
+
+<p>🔍 Total Scans</p>
+
+</div>
+
+<div class="stat">
+
+<h2 id="messages">
+0
+</h2>
+
+<p>📩 Messages</p>
+
+</div>
+
+<div class="stat">
+
+<h2 id="urls">
+0
+</h2>
+
+<p>🔗 URLs</p>
+
+</div>
+
+<div class="stat">
+
+<h2 id="high">
+0
+</h2>
+
+<p>🚨 High Risk</p>
+
+</div>
+
+</div>
+
+
+<div class="risks">
+
+<div class="risk high">
+
+<h2 id="highCount">
+0
+</h2>
+
+<b>🔴 HIGH</b>
+
+</div>
+
+<div class="risk suspicious">
+
+<h2 id="susCount">
+0
+</h2>
+
+<b>🟠 SUSPICIOUS</b>
+
+</div>
+
+<div class="risk low">
+
+<h2 id="lowCount">
+0
+</h2>
+
+<b>🟢 LOW</b>
+
+</div>
+
+</div>
+
+</div>
+
+
+<section class="container" id="scan">
+
+<h2>🔍 Cyber Scanner</h2>
+
+<div class="scanners">
+
+
+<div class="card">
+
+<h2>📩 Message</h2>
+
+<textarea
+id="message"
+placeholder="Paste suspicious message"></textarea>
+
+<button onclick="scanMessage()">
+Check Message
+</button>
+
+<div
+id="messageResult"
+class="result">
+</div>
+
+</div>
+
+
+<div class="card">
+
+<h2>🔗 URL</h2>
+
+<input
+id="url"
+placeholder="https://example.com">
+
+<button onclick="scanURL()">
+Check URL
+</button>
+
+<div
+id="urlResult"
+class="result">
+</div>
+
+</div>
+
+
+<div class="card">
+
+<h2>📞 Phone</h2>
+
+<input
+id="phone"
+placeholder="Enter phone number">
+
+<button onclick="scanPhone()">
+Check Phone
+</button>
+
+<div
+id="phoneResult"
+class="result">
+</div>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+<section class="container">
+
+<div class="sectionbox">
+
+<h2>🚨 Common Scam Types</h2>
+
+<div class="scanners">
+
+<div>
+
+<h3>🏦 Bank / KYC</h3>
+
+<p>
+Fake bank, OTP, KYC and UPI requests.
+</p>
+
+</div>
+
+<div>
+
+<h3>🎁 Prize Scam</h3>
+
+<p>
+Fake lottery, reward and winner messages.
+</p>
+
+</div>
+
+<div>
+
+<h3>💼 Job Scam</h3>
+
+<p>
+Fake jobs asking for registration fees.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section class="container" id="history">
+
+<div class="sectionbox">
+
+<h2>📋 My Scan History</h2>
+
+<p>
+🔒 History is stored only on this device.
+</p>
+
+<input
+id="search"
+placeholder="🔎 Search history..."
+oninput="renderHistory()">
+
+
+<div class="filters">
+
+<button onclick="setFilter('ALL')">
+All
+</button>
+
+<button onclick="setFilter('HIGH')">
+🔴 High
+</button>
+
+<button onclick="setFilter('SUSPICIOUS')">
+🟠 Suspicious
+</button>
+
+<button onclick="setFilter('LOW')">
+🟢 Low
+</button>
+
+</div>
+
+
+<button onclick="loadHistory()">
+🔄 Refresh History
+</button>
+
+<button onclick="exportHistory()">
+📥 Export History
+</button>
+
+<button onclick="clearHistory()">
+🗑️ Delete History
+</button>
+
+
+<div
+id="status"
+class="status">
+</div>
+
+
+<div id="historyList">
+</div>
+
+</div>
+
+</section>
+
+
+<section class="container" id="safety">
+
+<div class="sectionbox">
+
+<h2 id="safetyTitle">
+🛡️ Cyber Safety Tips
+</h2>
+
+<ul id="safetyList">
+
+<li>🚫 Never share OTP.</li>
+<li>🚫 Never share UPI PIN.</li>
+<li>🔗 Don't click unknown links.</li>
+<li>📱 Don't install unknown APK files.</li>
+<li>🏦 Verify bank messages independently.</li>
+<li>⚠️ Don't respond to threatening messages.</li>
+
+</ul>
+
+</div>
+
+</section>
+
+
+<section class="container" id="report">
+
+<div class="sectionbox">
+
+<h2>🚩 Save Scam Report</h2>
+
+<p>
+This saves a personal note on your device. It does not send an official police report.
+</p>
+
+<select id="reportType">
+
+<option value="">
+Select scam type
+</option>
+
+<option>Bank / UPI Scam</option>
+<option>KYC Scam</option>
+<option>OTP Scam</option>
+<option>Job Scam</option>
+<option>Prize Scam</option>
+<option>Other</option>
+
+</select>
+
+<textarea
+id="reportDetails"
+placeholder="Describe the scam"></textarea>
+
+<button onclick="reportScam()">
+Save Report
+</button>
+
+<div
+id="reportSuccess"
+class="report-success">
+
+✅ Scam report saved on this device.
+
+</div>
+
+</div>
+
+</section>
+
+
+<footer>
+
+🛡️ GramRaksha Cyber Safety
+
+<br><br>
+
+Protect • Detect • Educate
+
+<br><br>
+
+© 2026
+
+</footer>
+
+
+<script>
+
+let historyData = [];
+
+let currentFilter = "ALL";
+
+
+function getHistory(){
+
+try{
+
+return JSON.parse(
+localStorage.getItem("gramraksha_history") || "[]"
+);
+
+}catch(error){
+
+return [];
+
+}
+
+}
+
+
+function saveHistory(){
+
+localStorage.setItem(
+"gramraksha_history",
+JSON.stringify(historyData)
+);
+
+}
+
+
+function addHistory(type,input,data){
+
+historyData.unshift({
+
+type:type,
+
+input:input,
+
+risk:data.risk,
+
+risk_score:data.risk_score,
+
+category:data.category,
+
+timestamp:new Date().toLocaleString()
+
+});
+
+saveHistory();
+
+renderHistory();
+
+loadStats();
+
+}
+
+
+function showStatus(message){
+
+const box =
+document.getElementById("status");
+
+box.innerText =
+message;
+
+box.style.display =
+"block";
+
+setTimeout(()=>{
+
+box.style.display =
+"none";
+
+},2500);
+
+}
+
+
+async function scanMessage(){
+
+const input =
+document.getElementById("message")
+.value
+.trim();
+
+if(!input){
+
+showStatus(
+"⚠️ Enter a message first."
+);
+
+return;
+
+}
+
+try{
+
+const response =
+await fetch(
+"/check-message?message=" +
+encodeURIComponent(input)
+);
+
+const data =
+await response.json();
+
+showResult(
+"messageResult",
+data
+);
+
+addHistory(
+"Message",
+input,
+data
+);
+
+}catch(error){
+
+showStatus(
+"❌ Server connection failed."
+);
+
+}
+
+}
+
+
+async function scanURL(){
+
+const input =
+document.getElementById("url")
+.value
+.trim();
+
+if(!input){
+
+showStatus(
+"⚠️ Enter a URL first."
+);
+
+return;
+
+}
+
+try{
+
+const response =
+await fetch(
+"/check-url?url=" +
+encodeURIComponent(input)
+);
+
+const data =
+await response.json();
+
+showResult(
+"urlResult",
+data
+);
+
+addHistory(
+"URL",
+input,
+data
+);
+
+}catch(error){
+
+showStatus(
+"❌ Server connection failed."
+);
+
+}
+
+}
+
+
+async function scanPhone(){
+
+const input =
+document.getElementById("phone")
+.value
+.trim();
+
+if(!input){
+
+showStatus(
+"⚠️ Enter a phone number first."
+);
+
+return;
+
+}
+
+try{
+
+const response =
+await fetch(
+"/check-phone?phone=" +
+encodeURIComponent(input)
+);
+
+const data =
+await response.json();
+
+showResult(
+"phoneResult",
+data
+);
+
+addHistory(
+"Phone",
+input,
+data
+);
+
+}catch(error){
+
+showStatus(
+"❌ Server connection failed."
+);
+
+}
+
+}
+
+
+function showResult(id,data){
+
+const box =
+document.getElementById(id);
+
+box.style.display =
+"block";
+
+box.className =
+"result " + data.risk;
+
+let reasons = "";
+
+if(
+data.reasons &&
+data.reasons.length
+){
+
+reasons =
+data.reasons
+.map(
+reason =>
+"⚠️ " +
+escapeHTML(reason)
+)
+.join("<br>");
+
+}else{
+
+reasons =
+"✅ No major suspicious indicators detected.";
+
+}
+
+box.innerHTML =
+
+"<h2>Risk: " +
+escapeHTML(data.risk) +
+"</h2>" +
+
+"<h3>Score: " +
+escapeHTML(data.risk_score) +
+"/100</h3>" +
+
+"<p><b>Category:</b> " +
+escapeHTML(data.category) +
+"</p>" +
+
+"<p>" +
+reasons +
+"</p>";
+
+}
+
+
+function loadHistory(){
+
+historyData =
+getHistory();
+
+renderHistory();
+
+loadStats();
+
+showStatus(
+"✅ History refreshed."
+);
+
+}
+
+
+function renderHistory(){
+
+const box =
+document.getElementById(
+"historyList"
+);
+
+const search =
+document.getElementById(
+"search"
+)
+.value
+.toLowerCase()
+.trim();
+
+const filtered =
+historyData.filter(item=>{
+
+const riskMatch =
+
+currentFilter === "ALL" ||
+
+item.risk === currentFilter;
+
+const text =
+
+(
+item.type +
+" " +
+item.input +
+" " +
+item.risk +
+" " +
+item.category
+)
+.toLowerCase();
+
+return (
+riskMatch &&
+text.includes(search)
+);
+
+});
+
+if(filtered.length === 0){
+
+box.innerHTML =
+"<p>📭 No scan history.</p>";
+
+return;
+
+}
+
+box.innerHTML="";
+
+filtered.forEach(item=>{
+
+const div =
+document.createElement("div");
+
+div.className =
+"history-item";
+
+div.innerHTML =
+
+"<b>" +
+escapeHTML(item.type) +
+"</b><br>" +
+
+"Input: " +
+escapeHTML(item.input) +
+"<br>" +
+
+"<b>Risk:</b> " +
+escapeHTML(item.risk) +
+
+" | <b>Score:</b> " +
+escapeHTML(item.risk_score) +
+"/100<br>" +
+
+"<b>Category:</b> " +
+escapeHTML(item.category || "General") +
+"<br>" +
+
+"🕒 " +
+escapeHTML(item.timestamp);
+
+box.appendChild(div);
+
+});
+
+}
+
+
+function setFilter(filter){
+
+currentFilter =
+filter;
+
+renderHistory();
+
+}
+
+
+function loadStats(){
+
+const total =
+historyData.length;
+
+const messages =
+historyData.filter(
+item => item.type === "Message"
+).length;
+
+const urls =
+historyData.filter(
+item => item.type === "URL"
+).length;
+
+const high =
+historyData.filter(
+item => item.risk === "HIGH"
+).length;
+
+const suspicious =
+historyData.filter(
+item => item.risk === "SUSPICIOUS"
+).length;
+
+const low =
+historyData.filter(
+item => item.risk === "LOW"
+).length;
+
+
+document.getElementById("total")
+.innerText = total;
+
+document.getElementById("messages")
+.innerText = messages;
+
+document.getElementById("urls")
+.innerText = urls;
+
+document.getElementById("high")
+.innerText = high;
+
+document.getElementById("highCount")
+.innerText = high;
+
+document.getElementById("susCount")
+.innerText = suspicious;
+
+document.getElementById("lowCount")
+.innerText = low;
+
+}
+
+
+function clearHistory(){
+
+historyData=[];
+
+localStorage.removeItem(
+"gramraksha_history"
+);
+
+renderHistory();
+
+loadStats();
+
+showStatus(
+"✅ History deleted."
+);
+
+}
+
+
+function exportHistory(){
+
+if(historyData.length === 0){
+
+showStatus(
+"📭 No history to export."
+);
+
+return;
+
+}
+
+let csv =
+"Type,Input,Risk,Score,Category,Timestamp\n";
+
+historyData.forEach(item=>{
+
+const values = [
+
+item.type,
+item.input,
+item.risk,
+item.risk_score,
+item.category,
+item.timestamp
+
+].map(value =>
+
+'"' +
+String(value ?? "")
+.replace(/"/g,'""') +
+'"'
+
+);
+
+csv +=
+values.join(",") +
+"\n";
+
+});
+
+
+if(
+typeof Android !== "undefined" &&
+Android.saveCSV
+){
+
+Android.saveCSV(csv);
+
+return;
+
+}
+
+
+const blob =
+new Blob(
+["\ufeff" + csv],
+{
+type:"text/csv;charset=utf-8"
+}
+);
+
+const url =
+URL.createObjectURL(blob);
+
+const link =
+document.createElement("a");
+
+link.href =
+url;
+
+link.download =
+"GramRaksha_History.csv";
+
+document.body.appendChild(
+link
+);
+
+link.click();
+
+document.body.removeChild(
+link
+);
+
+URL.revokeObjectURL(url);
+
+}
+
+
+function reportScam(){
+
+const type =
+document.getElementById(
+"reportType"
+).value;
+
+const details =
+document.getElementById(
+"reportDetails"
+).value.trim();
+
+if(
+!type ||
+!details
+){
+
+showStatus(
+"⚠️ Select scam type and enter details."
+);
+
+return;
+
+}
+
+let reports=[];
+
+try{
+
+reports =
+JSON.parse(
+localStorage.getItem(
+"gramraksha_reports"
+) || "[]"
+);
+
+}catch(error){
+
+reports=[];
+
+}
+
+reports.push({
+
+type:type,
+
+details:details,
+
+timestamp:
+new Date().toLocaleString()
+
+});
+
+localStorage.setItem(
+"gramraksha_reports",
+JSON.stringify(reports)
+);
+
+document.getElementById(
+"reportSuccess"
+).style.display =
+"block";
+
+document.getElementById(
+"reportDetails"
+).value="";
+
+}
+
+
+function escapeHTML(text){
+
+const div =
+document.createElement("div");
+
+div.innerText =
+String(text ?? "");
+
+return div.innerHTML;
+
+}
+
+
+let kannada=false;
+
+
+function toggleLanguage(){
+
+kannada =
+!kannada;
+
+document.getElementById(
+"langBtn"
+).innerText =
+
+kannada
+? "English"
+: "ಕನ್ನಡ";
+
+
+document.getElementById(
+"title"
+).innerText =
+
+kannada
+? "ಗ್ರಾಮರಕ್ಷ ಸೈಬರ್ ಸುರಕ್ಷತೆ"
+: "GramRaksha Cyber Safety";
+
+
+document.getElementById(
+"subtitle"
+).innerText =
+
+kannada
+? "ಸಂದೇಹಾಸ್ಪದ ಸಂದೇಶಗಳು, ಲಿಂಕ್‌ಗಳು ಮತ್ತು ಫೋನ್ ಸಂಖ್ಯೆಗಳಿನಿಂದ ನಿಮ್ಮನ್ನು ರಕ್ಷಿಸಿಕೊಳ್ಳಿ."
+: "Protect yourself from suspicious messages, links and phone numbers.";
+
+
+document.getElementById(
+"safetyTitle"
+).innerText =
+
+kannada
+? "🛡️ ಸೈಬರ್ ಸುರಕ್ಷತಾ ಸಲಹೆಗಳು"
+: "🛡️ Cyber Safety Tips";
+
+
+document.getElementById(
+"safetyList"
+).innerHTML =
+
+kannada
+
+?
+
+"<li>🚫 OTP ಯಾರಿಗೂ ಹಂಚಿಕೊಳ್ಳಬೇಡಿ.</li>" +
+"<li>🚫 UPI PIN ಯಾರಿಗೂ ನೀಡಬೇಡಿ.</li>" +
+"<li>🔗 ಅಪರಿಚಿತ ಲಿಂಕ್ ಕ್ಲಿಕ್ ಮಾಡಬೇಡಿ.</li>" +
+"<li>📱 ಅಪರಿಚಿತ APK ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಬೇಡಿ.</li>" +
+"<li>🏦 ಬ್ಯಾಂಕ್ ಸಂದೇಶವನ್ನು ಪರಿಶೀಲಿಸಿ.</li>" +
+"<li>⚠️ ಬೆದರಿಕೆ ಸಂದೇಶಗಳಿಗೆ ಪ್ರತಿಕ್ರಿಯಿಸಬೇಡಿ.</li>"
+
+:
+
+"<li>🚫 Never share OTP.</li>" +
+"<li>🚫 Never share UPI PIN.</li>" +
+"<li>🔗 Don't click unknown links.</li>" +
+"<li>📱 Don't install unknown APK files.</li>" +
+"<li>🏦 Verify bank messages independently.</li>" +
+"<li>⚠️ Don't respond to threatening messages.</li>";
+
+}
+
+
+window.addEventListener(
+"load",
+()=>{
+
+historyData =
+getHistory();
+
+renderHistory();
+
+loadStats();
+
+}
+);
+
+</script>
+
+
+</body>
+</html>
